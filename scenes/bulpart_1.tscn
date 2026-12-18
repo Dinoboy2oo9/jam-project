@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dl2xtahsw5ufk"]
+
+[ext_resource type="Script" uid="uid://cqkhncebqxp87" path="res://scripts/node_3d.gd" id="1_m4lvn"]
+[ext_resource type="PackedScene" uid="uid://ditjh3sayonk4" path="res://scenes/bullet_particle.tscn" id="2_vttad"]
+
+[node name="Node3D" type="Node3D" unique_id=1407097609]
+script = ExtResource("1_m4lvn")
+
+[node name="GPUParticles3D" parent="." unique_id=106434660 instance=ExtResource("2_vttad")]
+
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]

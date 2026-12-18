@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://pw3gj4f3qpg7"]
+
+[ext_resource type="Script" uid="uid://csvg8kbh5g2ph" path="res://basic ship.gd" id="1_oehf7"]
+[ext_resource type="ArrayMesh" uid="uid://dydhv28cxvq6" path="res://models/ship.obj" id="2_8up7a"]
+[ext_resource type="ArrayMesh" uid="uid://dig7336nnk0nq" path="res://models/ship_wing.obj" id="4_ulsge"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmoq8"]
+albedo_color = Color(1, 0.078431375, 0.37254903, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ratb"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pa56r"]
+radius = 0.671875
+height = 2.503418
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=704561544]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_oehf7")
+shoot = 0.025
+
+[node name="Node3D" type="Node3D" parent="." unique_id=303023331]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Ship" type="MeshInstance3D" parent="Node3D" unique_id=2112087456]
+mesh = ExtResource("2_8up7a")
+surface_material_override/0 = SubResource("StandardMaterial3D_hmoq8")
+
+[node name="ShipWing" type="MeshInstance3D" parent="Node3D" unique_id=1240583404]
+mesh = ExtResource("4_ulsge")
+surface_material_override/0 = SubResource("StandardMaterial3D_0ratb")
+surface_material_override/1 = SubResource("StandardMaterial3D_0ratb")
+
+[node name="shoot rate" type="Timer" parent="." unique_id=1263296068]
+autostart = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2026610327]
+transform = Transform3D(-0.0041165673, 0.99999154, 0, -0.0533306, -0.00021954086, -0.9985769, -0.9985684, -0.004110709, 0.05333105, 0, 0, 0.1373291)
+shape = SubResource("CapsuleShape3D_pa56r")
+
+[connection signal="timeout" from="shoot rate" to="." method="_on_shoot_rate_timeout"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqcthp1cujgb0"]
+
+[ext_resource type="Script" uid="uid://1ksdu366cjmu" path="res://enemy_manager.gd" id="1_sqyd6"]
+
+[node name="enemy manager" type="Node3D" unique_id=1426971626]
+script = ExtResource("1_sqyd6")

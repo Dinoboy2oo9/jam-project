@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c1wpop56pd7ka"]
+
+[ext_resource type="PackedScene" uid="uid://fcsbqc003wbm" path="res://models/boss.glb" id="1_0bnu1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_74aqm"]
+albedo_color = Color(1, 0.078431375, 0.37254903, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lvp1"]
+albedo_color = Color(0.37036446, 0.3703645, 0.37036446, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lcrn"]
+albedo_color = Color(0, 1, 1, 1)
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 2.41
+
+[node name="boss" unique_id=1780383249 instance=ExtResource("1_0bnu1")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Cube" parent="." index="0" unique_id=1343527698]
+surface_material_override/0 = SubResource("StandardMaterial3D_74aqm")
+
+[node name="Cube_001" parent="." index="1" unique_id=1277364803]
+surface_material_override/0 = SubResource("StandardMaterial3D_0lvp1")
+
+[node name="Cylinder" parent="." index="2" unique_id=1516590534]
+surface_material_override/0 = SubResource("StandardMaterial3D_0lvp1")
+
+[node name="Cylinder_001" parent="." index="3" unique_id=883062252]
+surface_material_override/0 = SubResource("StandardMaterial3D_8lcrn")
+
+[node name="Cylinder_002" parent="." index="4" unique_id=79755085]
+surface_material_override/0 = SubResource("StandardMaterial3D_0lvp1")

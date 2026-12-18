@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://djkf2wfs5xrbs"]
+
+[ext_resource type="Script" uid="uid://dltjfkant74p1" path="res://scripts/particle.gd" id="1_7f0o4"]
+
+[sub_resource type="Curve" id="Curve_tp7m8"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0.06756757, 1.4831462), 0.0, 0.0, 0, 0, Vector2(0.5067568, 0.8764045), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cl417"]
+curve = SubResource("Curve_tp7m8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0ratb"]
+spread = 180.0
+initial_velocity_min = 2.5
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.75
+color = Color(1, 0.4392157, 0, 1)
+emission_curve = SubResource("CurveTexture_cl417")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.09999997
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ju215"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_pa56r"]
+material = SubResource("StandardMaterial3D_ju215")
+
+[node name="Node3D" type="GPUParticles3D" unique_id=984083413]
+emitting = false
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0ratb")
+draw_pass_1 = SubResource("SphereMesh_pa56r")
+script = ExtResource("1_7f0o4")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

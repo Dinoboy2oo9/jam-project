@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://5a47qvsdx5lh"]
+
+[ext_resource type="CapsuleMesh" uid="uid://bwnlndtampbnm" path="res://resources/bulletshape.tres" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://2h176ifaet05" path="res://scripts/bullet.gd" id="1_v8qja"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pa56r"]
+radius = 0.048828125
+height = 0.3133994
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pa56r"]
+albedo_color = Color(0.007843138, 1, 0.56078434, 1)
+
+[node name="Area3D" type="CharacterBody3D" unique_id=2025540914 node_paths=PackedStringArray("area_3d")]
+script = ExtResource("1_v8qja")
+area_3d = NodePath("Area3D")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=8479738]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=964228490]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -4.100087e-11, -0.00093799084)
+shape = SubResource("CapsuleShape3D_pa56r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=793201307]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("1_v7oki")
+surface_material_override/0 = SubResource("StandardMaterial3D_pa56r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642194885]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -4.100087e-11, -0.00093799084)
+shape = SubResource("CapsuleShape3D_pa56r")
+disabled = true
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cuh1yaoty6gvf"]
+
+[ext_resource type="Script" uid="uid://blvn2ydmxds5u" path="res://scripts/camera.gd" id="1_rd5nv"]
+[ext_resource type="Shader" uid="uid://d0jfxhfq7663r" path="res://shaders/pixelart_stylizer.gdshader" id="2_t571y"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_57txa"]
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpojt"]
+render_priority = 0
+shader = ExtResource("2_t571y")
+
+[node name="Camera" type="Camera3D" unique_id=687328450]
+projection = 1
+current = true
+size = 4.68493
+near = 0.001
+script = ExtResource("1_rd5nv")
+
+[node name="Postprocess" type="MeshInstance3D" parent="." unique_id=1502235757]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.873369)
+visible = false
+mesh = SubResource("PlaneMesh_57txa")
+surface_material_override/0 = SubResource("ShaderMaterial_hpojt")

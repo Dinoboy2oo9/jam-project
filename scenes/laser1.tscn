@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://07ptneggrk3i"]
+
+[ext_resource type="Script" uid="uid://dc6mb74th5dge" path="res://scenes/laser_1.gd" id="1_b471t"]
+[ext_resource type="ArrayMesh" uid="uid://ba43hu2a6tfxj" path="res://models/laser_turret_2.obj" id="1_nl714"]
+[ext_resource type="Script" uid="uid://cwgo8ufvjhvcy" path="res://scripts/damage_box.gd" id="2_06bpl"]
+[ext_resource type="ArrayMesh" uid="uid://bjh3oqb7ke2tj" path="res://models/laser_turret_1.obj" id="2_kqg6d"]
+[ext_resource type="Script" uid="uid://bks7ocecj6seo" path="res://scripts/dmgbox_2.gd" id="3_xcv86"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ratb"]
+albedo_color = Color(0.3478169, 0.34781703, 0.34781662, 1)
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2wjwl"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pa56r"]
+material = SubResource("StandardMaterial3D_2wjwl")
+radius = 0.2
+height = 200.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xsr3r"]
+radius = 0.2
+height = 200.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ju215"]
+albedo_color = Color(1, 0.17457855, 0.5560102, 1)
+emission_enabled = true
+emission = Color(1, 0, 0.5882353, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idygr"]
+albedo_color = Color(0.3180198, 0.31801978, 0.31801975, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qep72"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pa56r"]
+radius = 0.75
+
+[sub_resource type="Animation" id="Animation_2wjwl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/LaserTurret2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_06bpl"]
+resource_name = "laser"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/LaserTurret2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 3.1415927, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcv86"]
+_data = {
+&"RESET": SubResource("Animation_2wjwl"),
+&"laser": SubResource("Animation_06bpl")
+}
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=71012807 node_paths=PackedStringArray("mesh1", "mesh2", "animation_player")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_b471t")
+mesh1 = NodePath("Node3D/LaserTurret2/lasers/MeshInstance3D")
+mesh2 = NodePath("Node3D/LaserTurret2/lasers/MeshInstance3D2")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1519886370]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="LaserTurret2" type="MeshInstance3D" parent="Node3D" unique_id=745719875]
+mesh = ExtResource("1_nl714")
+surface_material_override/0 = SubResource("StandardMaterial3D_0ratb")
+
+[node name="lasers" type="Node3D" parent="Node3D/LaserTurret2" unique_id=1342233217]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/LaserTurret2/lasers" unique_id=159794254]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_pa56r")
+
+[node name="Area3D" type="Area3D" parent="Node3D/LaserTurret2/lasers/MeshInstance3D" unique_id=1439380439]
+collision_layer = 0
+script = ExtResource("2_06bpl")
+damage = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/LaserTurret2/lasers/MeshInstance3D/Area3D" unique_id=1358277875]
+shape = SubResource("CapsuleShape3D_xsr3r")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/LaserTurret2/lasers" unique_id=1023661160]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_pa56r")
+
+[node name="Area3D" type="Area3D" parent="Node3D/LaserTurret2/lasers/MeshInstance3D2" unique_id=1515293671]
+collision_layer = 0
+script = ExtResource("3_xcv86")
+damage = 10.0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Node3D/LaserTurret2/lasers/MeshInstance3D2/Area3D" unique_id=1688265102]
+shape = SubResource("CapsuleShape3D_xsr3r")
+
+[node name="LaserTurret1" type="MeshInstance3D" parent="Node3D" unique_id=523278050]
+mesh = ExtResource("2_kqg6d")
+surface_material_override/0 = SubResource("StandardMaterial3D_ju215")
+surface_material_override/1 = SubResource("StandardMaterial3D_idygr")
+surface_material_override/2 = SubResource("StandardMaterial3D_qep72")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1638957885]
+shape = SubResource("SphereShape3D_pa56r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1764482935]
+libraries/ = SubResource("AnimationLibrary_xcv86")
+autoplay = &"RESET"
+speed_scale = 0.25
+
+[connection signal="body_entered" from="Node3D/LaserTurret2/lasers/MeshInstance3D/Area3D" to="Node3D/LaserTurret2/lasers/MeshInstance3D/Area3D" method="_on_body_entered"]
+[connection signal="body_entered" from="Node3D/LaserTurret2/lasers/MeshInstance3D2/Area3D" to="Node3D/LaserTurret2/lasers/MeshInstance3D2/Area3D" method="_on_body_entered"]

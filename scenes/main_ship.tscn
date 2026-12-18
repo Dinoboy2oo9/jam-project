@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://dk1jkekd5nnsw"]
+
+[ext_resource type="Script" uid="uid://d0sbkksghc2g2" path="res://scripts/main_ship.gd" id="1_qsb1n"]
+[ext_resource type="ArrayMesh" uid="uid://dydhv28cxvq6" path="res://models/ship.obj" id="1_yjol7"]
+[ext_resource type="ArrayMesh" uid="uid://dig7336nnk0nq" path="res://models/ship_wing.obj" id="2_qsb1n"]
+[ext_resource type="PackedScene" uid="uid://5a47qvsdx5lh" path="res://scenes/bullet.tscn" id="2_smaqd"]
+[ext_resource type="Material" uid="uid://bkuh8ejwpgn52" path="res://resources/wing.tres" id="3_smaqd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ratb"]
+size = Vector3(0.25, 0.25, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_si7md"]
+albedo_color = Color(0.3984, 0.83, 0.7796467, 1)
+
+[sub_resource type="Animation" id="Animation_te1l6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/ShipWing:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node3D/Ship:surface_material_override/0:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.3984, 0.83, 0.7796467, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D/ShipWing:surface_material_override/0")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_smaqd")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/ShipWing:surface_material_override/0:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.37254903, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node3D/ShipWing:surface_material_override/1:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.37254903, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CollisionShape3D:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_px6ln"]
+resource_name = "damaged"
+length = 1.8333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/Ship:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 0.99999994, 1.2, 1.4000001, 1.6, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.3984, 0.83, 0.7796467, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.3984, 0.83, 0.7796467, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.3984, 0.83, 0.7796467, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.3984, 0.83, 0.7796467, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Node3D/ShipWing:surface_material_override/0")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node3D/ShipWing:surface_material_override/0:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 0.99999994, 1.2, 1.4000001, 1.6, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node3D/ShipWing:surface_material_override/1:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 0.99999994, 1.2, 1.4000001, 1.6, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.078431375, 0.37254903, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CollisionShape3D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_rlwud"]
+resource_name = "new_animation"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/ShipWing:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 3.1415927), Vector3(0, 0, 6.2831855)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_px6ln"]
+_data = {
+&"RESET": SubResource("Animation_te1l6"),
+&"damaged": SubResource("Animation_px6ln"),
+&"new_animation": SubResource("Animation_rlwud")
+}
+
+[sub_resource type="Gradient" id="Gradient_te1l6"]
+colors = PackedColorArray(0.970553, 0.79065955, 1, 1, 0.9125913, 0.84212536, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pa56r"]
+gradient = SubResource("Gradient_te1l6")
+
+[sub_resource type="Gradient" id="Gradient_px6ln"]
+offsets = PackedFloat32Array(0, 0.9350649, 1)
+colors = PackedColorArray(0, 1, 1, 1, 0, 0.64285713, 1, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ju215"]
+gradient = SubResource("Gradient_px6ln")
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=101770280 node_paths=PackedStringArray("gun_timer", "dash_timer", "dash_cooldown", "hp_bar")]
+collision_layer = 129
+collision_mask = 129
+script = ExtResource("1_qsb1n")
+bullet1 = ExtResource("2_smaqd")
+gun_timer = NodePath("cooldown component/gun_cooldown")
+dash_timer = NodePath("cooldown component/dash_timer")
+dash_cooldown = NodePath("cooldown component/dash_cooldown")
+hp_bar = NodePath("MarginContainer/TextureProgressBar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=191711447]
+transform = Transform3D(0.716215, 0.6978797, 0, -0.6978797, 0.716215, 0, 0, 0, 1, 0.002935702, 0.05653712, 0.07116699)
+shape = SubResource("BoxShape3D_0ratb")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1749685288]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Ship" type="MeshInstance3D" parent="Node3D" unique_id=412648861]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_yjol7")
+surface_material_override/0 = SubResource("StandardMaterial3D_si7md")
+
+[node name="ShipWing" type="MeshInstance3D" parent="Node3D" unique_id=1198387169]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("2_qsb1n")
+surface_material_override/0 = ExtResource("3_smaqd")
+surface_material_override/1 = ExtResource("3_smaqd")
+
+[node name="cooldown component" type="Node" parent="." unique_id=274804714]
+
+[node name="gun_cooldown" type="Timer" parent="cooldown component" unique_id=1423111295]
+wait_time = 0.25
+one_shot = true
+
+[node name="dash_cooldown" type="Timer" parent="cooldown component" unique_id=1472760583]
+
+[node name="dash_timer" type="Timer" parent="cooldown component" unique_id=2037590196]
+wait_time = 0.2
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1648782586]
+libraries/ = SubResource("AnimationLibrary_px6ln")
+speed_scale = 2.0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1363617151]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="MarginContainer" unique_id=256413075]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+max_value = 250.0
+value = 250.0
+nine_patch_stretch = true
+stretch_margin_left = 124
+stretch_margin_top = 12
+stretch_margin_bottom = 7
+texture_under = SubResource("GradientTexture1D_pa56r")
+texture_progress = SubResource("GradientTexture1D_ju215")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/TextureProgressBar" unique_id=378443481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.5
+offset_right = 1796.0
+offset_bottom = 1058.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "250.0"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=971942055]
+layout_mode = 2
+text = "
+movement:-WASD
+shoot:-RMB
+dodge:-DASH"
+
+[connection signal="timeout" from="cooldown component/dash_timer" to="." method="_on_dash_timer_timeout"]
